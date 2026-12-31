@@ -4,7 +4,7 @@ export const locale: Locale = 'en';
 
 export const copy = {
   title: 'Indy Adira Khalfani — Security, Infrastructure, and Technical Writing',
-  description: "Personal hub for Indy Adira Khalfani's portfolio, technical blog, and cybersecurity wiki.",
+  description: "Personal hub of Indy Adira Khalfani, Network & Cyber Security Technician: portfolio, technical blog, and cybersecurity wiki on infrastructure and networks.",
   nav: {
     portfolio: 'Portfolio',
     blog: 'Blog',
