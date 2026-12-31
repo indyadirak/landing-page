@@ -14,5 +14,9 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.5.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0"
   }
 }
