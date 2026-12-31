@@ -306,6 +306,13 @@ h1 em {
   text-underline-offset: 3px;
 }
 
+.hero-bio-detail {
+  max-width: 620px;
+  margin-top: 1.9rem;
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
 .primary-link {
   display: inline-flex;
   align-items: center;
