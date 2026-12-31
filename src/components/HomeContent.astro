@@ -6,18 +6,25 @@ type PillarCopy = {
   action: string;
 };
 
+type BioLinkKey = 'portfolio' | 'blog' | 'wiki';
+
+type BioSegment =
+  | { text: string }
+  | { link: BioLinkKey; label: string };
+
 type Copy = {
   hero: {
     eyebrow: string;
     role: string;
     rotating: readonly string[];
     bio: string;
+    bioDetail: readonly BioSegment[];
     availability: string;
     cta: string;
   };
   capabilities: {
     title: string;
-    items: {
+    items: readonly {
       name: string;
       context: string;
       tools: string;
@@ -47,6 +54,11 @@ interface Props {
 
 const { copy } = Astro.props;
 const pillarKeys = ['portfolio', 'blog', 'wiki', 'tools'] as const;
+const bioLinks: Record<BioLinkKey, string> = {
+  portfolio: properties.find((item) => item.key === 'portfolio')!.href,
+  blog: properties.find((item) => item.key === 'blog')!.href,
+  wiki: properties.find((item) => item.key === 'wiki')!.href,
+};
 ---
 
 <main class="page-content">
@@ -61,6 +73,15 @@ const pillarKeys = ['portfolio', 'blog', 'wiki', 'tools'] as const;
     <a class="primary-link" href="https://portofolio.indyadirak.com" rel="noopener noreferrer">
       <span>{copy.hero.cta}</span><span class="arrow" aria-hidden="true">↗</span>
     </a>
+    <p class="hero-bio hero-bio-detail">
+      {copy.hero.bioDetail.map((segment) =>
+        'link' in segment ? (
+          <a href={bioLinks[segment.link]} rel="noopener noreferrer">{segment.label}</a>
+        ) : (
+          segment.text
+        )
+      )}
+    </p>
   </section>
   <section class="content-section capabilities reveal" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">{copy.capabilities.title}</h2>
